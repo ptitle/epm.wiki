@@ -1,0 +1,1 @@
+Demonstration of how you can run spatial regressions from epmGrid objects.
