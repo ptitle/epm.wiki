@@ -1,0 +1,1 @@
+Description of the different turnover metrics, how they are calculated.
