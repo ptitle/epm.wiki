@@ -1,0 +1,1 @@
+Details on how to calculate grid cell metrics, descriptions of the different metrics
