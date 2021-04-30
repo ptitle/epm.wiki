@@ -5,3 +5,8 @@
 The R package `epm` (short for EcoPhyloMapper) allows one to combine individual species' geographic ranges into a self-contained R object that includes a full accounting of which species occur in each grid cell. The epmGrid object also has the ability to contain morphological and phylogenetic data. 
 
 This provides us with the ability to calculate various metrics on a cell by cell basis. These metrics could be taxonomic, using the species occurrence data, morphological and/or phylogenetic. We can also calculate turnover metrics based on neighborhoods of cells by employing a moving window average. 
+
+The epm package will ultimately be hosted on CRAN, but for the time being, you can install it from this Github repository by running the following:
+`remotes::install_github('ptitle/epm')`
+
+Although not required, the `epm` package is enhanced by the presence of the R packages `lwgeom` and `tmap`. It is recommended that you install these as well.
