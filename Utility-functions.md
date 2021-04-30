@@ -1,0 +1,1 @@
+Description of additional functions for interacting with epmGrid objects.
