@@ -95,6 +95,36 @@ names(spList) <- gsub('Neotamias', 'Tamias', names(spList))
 names(spListEA) <- gsub('Neotamias', 'Tamias', names(spListEA))
 ```
 
+At this stage, we have range polygons for 187 squirrel species and we are ready to use the `epm` package. Click here to see R code that does the same thing as above, but with SpatialPolygons and the `sp` package, rather than the `sf` package.
+
+***
+
+The function `createEPMgrid()` will take range polygons and create an `epmGrid` object.
+This involves a number of options to consider. We will list the arguments in `createEPMgrid()` and briefly explain what options there are to choose from. You will find further demonstrations of the different options elsewhere on this wiki. 
+
+**resolution:** We need to choose the size of the gridcells. The nature of the input data and the purpose of the research will dictate what a reasonable resolution should be.  Importantly, resolution is in the spatial units of the input data. As we projected our range polygons to an equal area projection, units are meters. We will set the resolution to 50km (= 50000 m).
+
+**method:** There are two options for determining whether a species range polygon should register in a given grid cell. With method 'centroid', a range polygon registers if it intersects the centroid coordinates of the grid cell. With method 'areaCutoff', a range polygon registers for a given cell if it covers xx% of that cell, where xx is supplied via the 'coverCutoff' input argument. 
+
+**cellType:** We can choose between hexagonal and square grid cells. Hexagonal grid cells are preferable for several reasons: 
+1. Each cell has a clear set of 6 neighboring cells, which is good for turnover metrics, 
+2. hexagonal grids more can more naturally follow contours and irregular shapes and provide nice map aesthetics, and 
+3. if working with unprojected data, hexagonal grid cells can be of different sizes. 
+
+On the other hand, square grid cell might be preferable if you are working at a very high spatial resolution, as raster data storage is more efficient. Square grid cells might also be preferable if you intend to work with other raster datasets, such that the grid cells align. 
+
+**retainSmallRanges:** an option where if a species has a range that is smaller than a single grid cell, it might get dropped because it registers nowhere (either because it does not overlap any cell midpoint coordinates or because it occupies too little any cell's area). If this option is set to TRUE, then the species will still register in the cell that it most occupies.
+
+**extent:** The extent of the epmGrid object can be specified a number of ways:
+* If `extent = 'auto'`, then the full extent of the input data will be used.
+* If `extent` is a polygon, then the returned object will be cropped and masked to that polygon. 
+* You can also supply `c(minX, maxX, minY, maxY)` as the x and y ranges for cropping.
+* Finally, if `extent = 'interactive'`, then a map will be displayed where you can define a polygon by hand. The selected polygon will be returned by the function so that you can copy/paste it as a polygon supplied to the extent argument in a subsequent call to the function. 
+
+**template:** As an alternative to the 'resolution' and 'extent' arguments, you can provide a raster as a template, and resolution and extent will be derived from that raster. Useful if you are trying to match the spatial configuration of another dataset.
+
+**percentWithin:**
+
 
 
 
