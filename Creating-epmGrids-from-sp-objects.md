@@ -35,38 +35,21 @@ for (i in 1:length(squirrelSp)) {
 }
 ```
 
-# for each squirrel species, extract range, and 
-# check if it is found in North America
-# define a North America bounding box
-bb <- rbind(c(-167, 72), c(-48, 13))
-bb <- SpatialPoints(bb, proj4string = CRS(proj4string(mammals)))
-bb <- gEnvelope(bb)
+These range polygons are unprojected, in longitude/latitude. We would like to work with equal area grid cells, so we will transform these range polygons to an equal area projection. The North America Albers Equal Area projection works well for North America, so we will use the following coordinate system definition:
 
-# For the following step where we test for the intersection between each species range and the 
-#above bounding box, we will first project to the North America Albers Equal Area projection,
-#as the intersection function is intended for projected coordinates.
-EAproj <- '+proj=aea +lat_1=20 +lat_2=60 +lat_0=40 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs'
+`EAproj <- '+proj=aea +lat_1=20 +lat_2=60 +lat_0=40 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs'`
 
-# project the bounding box
-bbEA <- spTransform(bb, EAproj)
+And we will now transform our range polygons.
 
-# warnings about planar coordinates are expected and fine.
-spList <- list()
-for (i in 1:length(squirrelSp)) {
-	# message(i)
-	ind <- which(mammals$binomial == squirrelSp[i])
-	tmp <- mammals[ind,]
-	tmp <- spTransform(tmp, EAproj)
-	if (any(gIntersects(tmp, bbEA, byid = TRUE))) {
-		spList[[i]] <- tmp
-		names(spList)[i] <- squirrelSp[i]
-	}
-}
+`spListEA <- lapply(spList, function(x) spTransform(x, CRS(EAproj)))`
 
-# drop empty entries
-spList <- spList[which(names(spList) != '')]
+We will also make some changes to some of the taxonomy so that it matches with taxonomic and phylogenetic data later on. 
+```
+names(spList) <- gsub('Neotamias', 'Tamias', names(spList))
+names(spListEA) <- gsub('Neotamias', 'Tamias', names(spListEA))
+```
 
-names(spList) <- gsub(' ', '_', names(spList))
 
-# fix some synonymy issues that will otherwise crop up later
-names(spList) <- gsub('Neotamias','Tamias', names(spList))
+
+
+
