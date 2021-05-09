@@ -10,3 +10,9 @@ The epm package will ultimately be hosted on CRAN, but for the time being, you c
 `remotes::install_github('ptitle/epm')`
 
 Although not required, the `epm` package is enhanced by the presence of the R packages `lwgeom` and `tmap`. It is recommended that you install these as well.
+
+## Table of contents
+_**1. Creating epmGrid objects**_
+* [Main demo](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects)
+* * Preparing range polygons from SpatialPolygons objects
+* in-depth exploration of options in `createEPMgrid()`
