@@ -27,5 +27,19 @@ In the following example, with a grid system resolution of 50km, a species with 
 
 ## `extent`: How to define the spatial extent of your analysis?
 
-The `epm`
+The `createEPMgrid()` function allows you to supply information on the extent in a number of ways:
++ If **`extent = 'auto'`**, then all input data are examined, and the minimum bounding box that contains all species ranges is used.
++ A **polygon** of class sf or SpatialPolygons can be supplied to the extent argument. In this case, not only is the bounding box of that polygon used, but the epmGrid object is masked to that polygon (i.e., grid cells within the bounding box but outside of the polygon will be ignored).
++ A **vector of values** in the form of `c(minX, maxX, minY, maxY)` can be provided, which would specify the bounding box for the extent. 
++ If **`extent = 'interactive'`**, then you will be provided the opportunity to draw your own extent. 
+
+See the following examples, using the built-in chipmunk dataset, which includes a list of 24 _Tamias_ species range polygons:
+
+```
+> library(epm)
+> tamiasPolyList
+```
+
+
+
 
