@@ -8,3 +8,8 @@ There are two options for determining whether a species range polygon should reg
 
 The difference between these two approaches is best demonstrated with an example:
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/cellMethod.png" width="600">
+
+Which method is preferable will depend on the use-case scenario, where one approach may be more reasonable than the other. At coarse spatial scales, it is perhaps more likely that a species range polygon will be "missed" by cell centroid coordinates if those centroids are far apart from one another, something that will be less likely to be a problem if percent cover is the approach that is used. As the resolution of the grid increases, these differences will become increasingly minor. 
+
+## `retainSmallRanges`: How to handle species with small geographic ranges?
+Species that inhabit small geographic ranges, such as microendemics, may not register in any grid cell, depending on the spatial resolution and the method used, and would therefore get dropped. This could happen if the entirety of these geographic ranges avoid all gridcell centroids (with method = 'centroid'), or if the species range occupies an area below the threshold for inclusion (if method = 'areaCutoff'). However, such small-ranged species may be particularly important for the analysis that is being undertaken. Therefore, there is an option that exists to force these species to be retained in the `epmGrid` object. If this option is enabled, then the single grid cell that is most occupied by the small-ranged species will register the species as present. 
