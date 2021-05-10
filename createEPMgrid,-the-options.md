@@ -11,9 +11,21 @@ The difference between these two approaches is best demonstrated with an example
 
 Which method is preferable will depend on the use-case scenario, where one approach may be more reasonable than the other. At coarse spatial scales, it is perhaps more likely that a species range polygon will be "missed" by cell centroid coordinates if those centroids are far apart from one another, something that will be less likely to be a problem if percent cover is the approach that is used. As the resolution of the grid increases, these differences will become increasingly minor. 
 
+
+***
+
+
 ## `retainSmallRanges`: How to handle species with small geographic ranges?
 Species that inhabit small geographic ranges, such as microendemics, may not register in any grid cell, depending on the spatial resolution and the method used, and would therefore get dropped. This could happen if the entirety of these geographic ranges avoid all gridcell centroids (with method = 'centroid'), or if the species range occupies an area below the threshold for inclusion (if method = 'areaCutoff'). However, such small-ranged species may be particularly important for the analysis that is being undertaken. Therefore, there is an option that exists to force these species to be retained in the `epmGrid` object. If this option is enabled, then the single grid cell that is most occupied by the small-ranged species will register the species as present. 
 
 In the following example, with a grid system resolution of 50km, a species with a geographic range spanning 300 km<sup>2</sup> would normally not register in any grid cell, as it does not intersect any centroid coordinates, nor does it cover 10% of any cell. If `retainSmallRanges = TRUE`, then the cell that most intersects the polygon will record the species as present. Only a single cell is recorded, so as to avoid small ranged species registering in multiple large cells, despite barely overlapping with those cells.
 
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/smallRangeExample.png" width="300">
+
+
+***
+
+## `extent`: How to define the spatial extent of your analysis?
+
+The `epm`
+
