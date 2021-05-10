@@ -14,5 +14,5 @@ Although not required, the `epm` package is enhanced by the presence of the R pa
 ## Table of contents
 _**1. Creating epmGrid objects**_
 * [Main demo](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects)
-* * Preparing range polygons from SpatialPolygons objects
+* * [Preparing range polygons from SpatialPolygons objects](https://github.com/ptitle/epm/wiki/Creating-epmGrids-from-sp-objects)
 * in-depth exploration of options in `createEPMgrid()`
