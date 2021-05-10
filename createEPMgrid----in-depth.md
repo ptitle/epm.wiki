@@ -8,3 +8,4 @@ There are two options for determining whether a species range polygon should reg
 
 The difference between these two approaches is best demonstrated with an example:
 [[images/cellMethod.pdf]]
+
