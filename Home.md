@@ -15,4 +15,7 @@ Although not required, the `epm` package is enhanced by the presence of the R pa
 _**1. Creating epmGrid objects**_
 * [Main demo](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects)
 * * [Preparing range polygons from SpatialPolygons objects](https://github.com/ptitle/epm/wiki/Creating-epmGrids-from-sp-objects)
-* in-depth exploration of options in `createEPMgrid()`
+* [in-depth exploration of options in `createEPMgrid()`](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options)
+* * [polygon-to-grid conversion method](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#method-how-is-a-species-range-translated-into-a-set-of-grid-cells)
+* * [handling of small-ranged species](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#retainsmallranges-how-to-handle-species-with-small-geographic-ranges)
+* * specifying the extent -- multiple options
