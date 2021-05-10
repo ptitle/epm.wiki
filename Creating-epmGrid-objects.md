@@ -104,7 +104,7 @@ This involves a number of options to consider. We will list the arguments in `cr
 
 **resolution:** We need to choose the size of the gridcells. The nature of the input data and the purpose of the research will dictate what a reasonable resolution should be.  Importantly, resolution is in the spatial units of the input data. As we projected our range polygons to an equal area projection, units are meters. We will set the resolution to 50km (= 50000 m).
 
-**method:** There are two options for determining whether a species range polygon should register in a given grid cell. With method 'centroid', a range polygon registers if it intersects the centroid coordinates of the grid cell. With method 'areaCutoff', a range polygon registers for a given cell if it covers xx% of that cell, where xx is supplied via the 'coverCutoff' input argument. 
+**method:** There are two options for determining whether a species range polygon should register in a given grid cell. With method 'centroid', a range polygon registers if it intersects the centroid coordinates of the grid cell. With method 'areaCutoff', a range polygon registers for a given cell if it covers xx% of that cell, where xx is supplied via the 'coverCutoff' input argument. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#method-how-is-a-species-range-translated-into-a-set-of-grid-cells)
 
 **cellType:** We can choose between hexagonal and square grid cells. Hexagonal grid cells are preferable for several reasons: 
 1. Each cell has a clear set of 6 neighboring cells, which is good for turnover metrics, 
@@ -113,7 +113,7 @@ This involves a number of options to consider. We will list the arguments in `cr
 
 On the other hand, square grid cell might be preferable if you are working at a very high spatial resolution, as raster data storage is more efficient. Square grid cells might also be preferable if you intend to work with other raster datasets, such that the grid cells align. 
 
-**retainSmallRanges:** an option where if a species has a range that is smaller than a single grid cell, it might get dropped because it registers nowhere (either because it does not overlap any cell midpoint coordinates or because it occupies too little any cell's area). If this option is set to TRUE, then the species will still register in the cell that it most occupies.
+**retainSmallRanges:** an option where if a species has a range that is smaller than a single grid cell, it might get dropped because it registers nowhere (either because it does not overlap any cell midpoint coordinates or because it occupies too little any cell's area). If this option is set to TRUE, then the species will still register in the cell that it most occupies. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#retainsmallranges-how-to-handle-species-with-small-geographic-ranges)
 
 **extent:** The extent of the epmGrid object can be specified a number of ways:
 * If `extent = 'auto'`, then the full extent of the input data will be used.
