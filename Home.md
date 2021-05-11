@@ -19,3 +19,4 @@ _**1. Creating epmGrid objects**_
 * * [polygon-to-grid conversion method](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#method-how-is-a-species-range-translated-into-a-set-of-grid-cells)
 * * [handling of small-ranged species](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#retainsmallranges-how-to-handle-species-with-small-geographic-ranges)
 * * [specifying the extent -- multiple options](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#extent-how-to-define-the-spatial-extent-of-your-analysis)
+* * Providing a cutoff for species inclusion
