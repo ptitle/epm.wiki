@@ -127,4 +127,17 @@ Step 1: Interactively draw the extent polygon.
 ```
 extentPoly <- createEPMgrid(tamiasPolyList, resolution = 50000, cellType = 'hexagon', method = 'centroid', extent = 'interactive')
 ```
-<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/images/tamiasExtentInteractiveSelection.png" width="400">
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentInteractiveSelection.png" width="400">
+
+Be sure to direct this to a new variable name, as the drawn polygon will be returned (in wkt format):
+
+```
+> extentPoly
+[1] "POLYGON ((-2266561 2100253, -2404525 964062.4, -2594908 -109635.3, -2198250 -862418.3, -1742016 -1679382, -1159302 -2177397, -641624.2 -2064408, -557927.7 -819279.7, -436133.7 -95659.28, -347627.5 527423.1, -611715.9 1062838, -1155296 1144978, -1603201 1837008, -1921257 2146497, -2295531 2107703, -2266561 2100253))"
+```
+This can be copy/pasted in your R script for future use and to ensure reproducibility:
+```
+extentPoly <- "POLYGON ((-2266561 2100253, -2404525 964062.4, -2594908 -109635.3, -2198250 -862418.3, -1742016 -1679382, -1159302 -2177397, -641624.2 -2064408, -557927.7 -819279.7, -436133.7 -95659.28, -347627.5 527423.1, -611715.9 1062838, -1155296 1144978, -1603201 1837008, -1921257 2146497, -2295531 2107703, -2266561 2100253))"
+```
+
+Step 2: Supply this drawn extent polygon directly to the extent argument.
