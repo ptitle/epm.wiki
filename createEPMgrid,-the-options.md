@@ -141,3 +141,11 @@ extentPoly <- "POLYGON ((-2266561 2100253, -2404525 964062.4, -2594908 -109635.3
 ```
 
 Step 2: Supply this drawn extent polygon directly to the extent argument.
+```
+tamiasEPM4 <- createEPMgrid(tamiasPolyList, resolution = 50000, cellType = 'hexagon', method = 'centroid', extent = extentPoly)
+
+plot(tamiasEPM4, use_tmap = FALSE, legend = FALSE)
+mtext('extent = drawn polygon', font = 2, cex = 0.7)
+addLegend(tamiasEPM4, location = 'bottom', ramp = sf::sf.colors(100), cex.axis = 0.5, labelDist = 0.2)
+```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasInteractivePoly.png" width="400">
