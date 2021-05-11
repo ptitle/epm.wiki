@@ -111,3 +111,4 @@ plot(tamiasEPM3, use_tmap = FALSE, legend = FALSE)
 mtext('extent = polygon', font = 2, cex = 0.7)
 addLegend(tamiasEPM3, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 6, cex.axis = 0.5, labelDist = 0.2)
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentPoly.png" width="800">
