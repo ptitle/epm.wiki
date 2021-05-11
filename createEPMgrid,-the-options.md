@@ -29,8 +29,8 @@ In the following example, with a grid system resolution of 50km, a species with 
 
 The `createEPMgrid()` function allows you to supply information on the extent in a number of ways:
 + If **`extent = 'auto'`**, then all input data are examined, and the minimum bounding box that contains all species ranges is used.
-+ A **polygon** of class sf or SpatialPolygons can be supplied to the extent argument. In this case, not only is the bounding box of that polygon used, but the epmGrid object is masked to that polygon (i.e., grid cells within the bounding box but outside of the polygon will be ignored).
 + A **vector of values** in the form of `c(minX, maxX, minY, maxY)` can be provided, which would specify the bounding box for the extent. 
++ A **polygon** of class sf or SpatialPolygons can be supplied to the extent argument. In this case, not only is the bounding box of that polygon used, but the epmGrid object is masked to that polygon (i.e., grid cells within the bounding box but outside of the polygon will be ignored).
 + If **`extent = 'interactive'`**, then you will be provided the opportunity to draw your own extent. 
 
 See the following examples, using the built-in chipmunk dataset, which includes a list of 24 _Tamias_ species range polygons:
@@ -39,7 +39,16 @@ See the following examples, using the built-in chipmunk dataset, which includes 
 > library(epm)
 > tamiasPolyList
 ```
+### 1. **extent = 'auto'**
 
+This (default) option is relatively straightforward. The extent is inferred directly from the input geographic data.
 
+```
+tamiasEPM <- createEPMgrid(tamiasPolyList, resolution = 50000, cellType = 'hexagon', method = 'centroid', extent = 'auto')
 
+plot(tamiasEPM, use_tmap = FALSE, legend = FALSE)
+mtext('extent = "auto"', font = 2, cex = 0.7)
+addLegend(tamiasEPM, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 6, cex.axis = 0.5, labelDist = 0.2)
+```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentAuto.png" width="400">
 
