@@ -150,6 +150,11 @@ addLegend(tamiasEPM4, location = 'bottom', ramp = sf::sf.colors(100), cex.axis =
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasInteractivePoly.png" width="400">
 
+***
+
+## `percentWithin`: Provide a filter for species inclusion.
+
+You can optionally enable a filter based on the percent of a species geographic range area that overlaps the specified extent. For instance, if `percentWithin = 0.05`, then species whose geographic ranges overlap the extent area by < 5% will not be included in the epmGrid object. This can provide a simple way to quickly exclude species whose ranges technically do overlap the region of interest, but that should not functionally be part of the analysis. 
 
 ***
 
