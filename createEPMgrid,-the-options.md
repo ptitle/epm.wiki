@@ -149,3 +149,8 @@ mtext('extent = drawn polygon', font = 2, cex = 0.7)
 addLegend(tamiasEPM4, location = 'bottom', ramp = sf::sf.colors(100), cex.axis = 0.5, labelDist = 0.2)
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasInteractivePoly.png" width="400">
+
+
+***
+
+[Return to table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)
