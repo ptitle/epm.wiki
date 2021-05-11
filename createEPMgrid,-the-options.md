@@ -76,3 +76,38 @@ addLegend(tamiasEPM2, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 
 On the left, we've plotted lines to show what bounding values we've chosen. On the right is the resulting epmGrid object.
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentBBvec.png" width="800">
 
+### 3. **extent = polygon**
+
+In this case, the epmGrid object will be limited to the extent of the supplied polygon. If the polygon is not a rectangle, then grid cells outside of the polygon but inside the bounding box will be ignored.
+
+The polygon could be provided in any number of ways, via a shapefile read in from file, or from geospatial work done in R. Here, we will define a polygon according to a couple of vertices. Note that the vertex coordinates must be in the same units as the input species spatial data.
+
+```
+library(sf)
+
+polyCoords <- rbind(c(-2267728, 2255199),
+                    c(-635679.1, 1152463),
+                    c(-238694.3, -2111634),
+                    c(-1760469, -2133688),
+                    c(-2708822, -259038.1),
+                    c(-2267728, 2255199))
+
+# Convert table of coordinates into a polygon, specifying the same projection as the input species data.
+bb <- st_sfc(st_polygon(list(polyCoords)), crs = st_crs(tamiasPolyList[[1]]))
+```
+(The polygon could also have been supplied as a SpatialPolygons object.)
+
+```
+par(mfrow = c(1,2))
+
+# plot the full-extent epmGrid and overlay with the polygon we defined.
+plot(tamiasEPM, use_tmap = FALSE, legend = FALSE)
+plot(bb, add = TRUE, border = 'red', lwd = 2)
+
+# Now use that polygon to constrain the extent.
+tamiasEPM3 <- createEPMgrid(tamiasPolyList, resolution = 50000, cellType = 'hexagon', method = 'centroid', extent = bb)
+
+plot(tamiasEPM3, use_tmap = FALSE, legend = FALSE)
+mtext('extent = polygon', font = 2, cex = 0.7)
+addLegend(tamiasEPM3, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 6, cex.axis = 0.5, labelDist = 0.2)
+```
