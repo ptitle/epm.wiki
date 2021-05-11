@@ -92,6 +92,8 @@ polyCoords <- rbind(c(-2267728, 2255199),
                     c(-2708822, -259038.1),
                     c(-2267728, 2255199))
 
+# (the last coordinate must be the same as the first coordinate to close the ring.)
+
 # Convert table of coordinates into a polygon, specifying the same projection as the input species data.
 bb <- st_sfc(st_polygon(list(polyCoords)), crs = st_crs(tamiasPolyList[[1]]))
 ```
