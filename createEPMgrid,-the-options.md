@@ -52,3 +52,27 @@ addLegend(tamiasEPM, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 6
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentAuto.png" width="400">
 
+### 2. **extent = c(minX, maxX, minY, maxY)**
+
+With this option, horizontal and vertical extreme values can be provided to define a bounding box as extent. Note that this must be in the same map units as the input data. 
+
+```
+minX <- -2e6
+maxX <- 0
+minY <- -1e6
+maxY <- 2e6
+bbVec <- c(minX, maxX, minY, maxY)
+
+plot(tamiasEPM, use_tmap = FALSE, legend = FALSE)
+abline(h=c(minY, maxY), lty = 2, lwd = 0.5, col = 'red')
+abline(v = c(minX, maxX), lty = 2, lwd = 0.5, col = 'red')
+
+tamiasEPM2 <- createEPMgrid(tamiasPolyList, resolution = 50000, cellType = 'hexagon', method = 'centroid', extent = bbVec)
+
+plot(tamiasEPM2, use_tmap = FALSE, legend = FALSE)
+mtext('extent = c(minX, maxX, minY, maxY)', font = 2, cex = 0.7)
+addLegend(tamiasEPM2, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 6, cex.axis = 0.5, labelDist = 0.2)
+```
+On the left, we've plotted lines to show what bounding values we've chosen. On the right is the resulting epmGrid object.
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentBBvec.png" width="800">
+
