@@ -158,6 +158,7 @@ You can optionally enable a filter based on the percent of a species geographic 
 
 For instance, in the following example, I've specified my desired extent via the interactive feature. On the left, you can see the resulting epmGrid map and the extent polygon. On the right, you can see the geographic range of a particular species, _Microsciurus santanderensis_, that got included in the analysis because 0.01% of its geographic range was within the extent polygon. Depending on the application, this may not be desired.
 
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/percentWithinExample.png" width="800">
 
 ***
 
