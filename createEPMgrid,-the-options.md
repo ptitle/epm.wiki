@@ -120,7 +120,7 @@ addLegend(tamiasEPM3, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 
 This interactive option is meant to provide a convenient way to specify the extent graphically, without needing to sort out what coordinates define the desired extent. 
 
 This is a two-step process:
-* First, if `extent = 'interactive'` is specified, a coarse-grained species richness map with the full extent is plotted, and you can then click on this map, and with each click you will draw a polygon. Right-clicking anywhere on the map will close the polygon and end the interactive plotting. _This function call will return the polygon you drew, for future use_.
+* First, if `extent = 'interactive'` is specified, a coarse-grained species richness map with the full extent is plotted, and you can then click on this map, and with each click you will draw a polygon. Right-clicking anywhere on the map will close the polygon and end the interactive plotting (or if in RStudio, click "finish"). _This function call will return the polygon you drew, for future use_.
 * You can then repeat the function call, but instead of `extent = 'interactive'`, you can provide the polygon you drew in the previous step. 
 
 Step 1: Interactively draw the extent polygon.
