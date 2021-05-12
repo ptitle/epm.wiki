@@ -162,4 +162,4 @@ For instance, in the following example, I've specified my desired extent via the
 
 ***
 
-[Return to table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)
+[**_Return to table of contents._**](https://github.com/ptitle/epm/wiki#table-of-contents)
