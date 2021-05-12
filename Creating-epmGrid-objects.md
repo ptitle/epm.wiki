@@ -119,11 +119,11 @@ On the other hand, square grid cell might be preferable if you are working at a 
 * If `extent = 'auto'`, then the full extent of the input data will be used.
 * If `extent` is a polygon, then the returned object will be cropped and masked to that polygon. 
 * You can also supply `c(minX, maxX, minY, maxY)` as the x and y ranges for cropping.
-* Finally, if `extent = 'interactive'`, then a map will be displayed where you can define a polygon by hand. The selected polygon will be returned by the function so that you can copy/paste it as a polygon supplied to the extent argument in a subsequent call to the function. 
+* Finally, if `extent = 'interactive'`, then a map will be displayed where you can define a polygon by hand. The selected polygon will be returned by the function so that you can copy/paste it as a polygon supplied to the extent argument in a subsequent call to the function. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#extent-how-to-define-the-spatial-extent-of-your-analysis)
 
 **template:** As an alternative to the 'resolution' and 'extent' arguments, you can provide a raster as a template, and resolution and extent will be derived from that raster. Useful if you are trying to match the spatial configuration of another dataset.
 
-**percentWithin:**
+**percentWithin:** This is an optional filter that will calculate the percent of each species' range that is within the analysis extent, and will exclude species if the percent area is below this threshold. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#percentwithin-provide-a-filter-for-species-inclusion)
 
 
 ***
