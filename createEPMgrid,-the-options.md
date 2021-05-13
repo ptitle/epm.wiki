@@ -162,4 +162,33 @@ For instance, in the following example, I've specified my desired extent via the
 
 ***
 
+## `template`: Provide all details via a raster
+
+If you have a raster (either RasterLayer via the `raster` package, or SpatRaster via the `terra` package), then you can provide it to the `template` argument, and the resulting epmGrid object will be composed of grid cells that align with that raster. This means that resolution, extent and origin will be derived from that raster, and this will override any other info provided to the extent or resolution arguments. 
+
+In the following example, I have an elevation dataset that I provide as a template.
+
+```
+> library(terra)
+
+> elevCrop
+class       : SpatRaster 
+dimensions  : 56, 53, 1  (nrow, ncol, nlyr)
+resolution  : 0.4166667, 0.4166667  (x, y)
+extent      : -126.0001, -103.9168, 26.66653, 49.99986  (xmin, xmax, ymin, ymax)
+coord. ref. : +proj=longlat +datum=WGS84 +no_defs 
+source      : memory 
+name        : elev_GMTED2010 
+min value   :       -24.2752 
+max value   :       3483.724 
+
+xx <- createEPMgrid(spList, cellType = 'square', method = 'centroid', template = elevCrop)
+
+> # are the rasters identical?
+> compareGeom(elevCrop, xx[[1]], crs = TRUE, ext = TRUE, rowcol = TRUE, res = TRUE)
+[1] TRUE
+***
+
+
+
 [**_Return to table of contents._**](https://github.com/ptitle/epm/wiki#table-of-contents)
