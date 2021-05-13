@@ -31,6 +31,7 @@ The `createEPMgrid()` function allows you to supply information on the extent in
 + If **`extent = 'auto'`**, then all input data are examined, and the minimum bounding box that contains all species ranges is used.
 + A **vector of values** in the form of `c(minX, maxX, minY, maxY)` can be provided, which would specify the bounding box for the extent. 
 + A **polygon** of class sf or SpatialPolygons can be supplied to the extent argument. In this case, not only is the bounding box of that polygon used, but the epmGrid object is masked to that polygon (i.e., grid cells within the bounding box but outside of the polygon will be ignored).
++ A **raster** of class SpatRaster or RasterLayer can be supplied to the extent argument. The bounding coordinates will be derived from this raster object (but nothing else, unlike with the use of `template`, see below).
 + If **`extent = 'interactive'`**, then you will be provided the opportunity to draw your own extent. 
 
 See the following examples, using the built-in chipmunk dataset, which includes a list of 24 _Tamias_ species range polygons:
@@ -187,6 +188,10 @@ xx <- createEPMgrid(spList, cellType = 'square', method = 'centroid', template =
 > # are the rasters identical?
 > compareGeom(elevCrop, xx[[1]], crs = TRUE, ext = TRUE, rowcol = TRUE, res = TRUE)
 [1] TRUE
+```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/templateExample.png" width="800">
+
+
 ***
 
 
