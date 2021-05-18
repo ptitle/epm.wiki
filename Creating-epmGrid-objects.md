@@ -127,6 +127,23 @@ On the other hand, square grid cell might be preferable if you are working at a 
 
 **percentWithin:** This is an optional filter that will calculate the percent of each species' range that is within the analysis extent, and will exclude species if the percent area is below this threshold. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#percentwithin-provide-a-filter-for-species-inclusion)
 
+***
+Now that we've seen a brief explanation of the available options, **we will now create an epmGrid object**. We will set the resolution to 50km, we will opt to retain small-ranged species that would otherwise be lost, we will use hexagonal cells. 
+
+First, let's use the interactive extent drawing feature. We'll also provide some bounds since it's hard to draw an extent for a global dataset:
+```
+extentPoly <- createEPMgrid(spListEA, resolution = 50000, retainSmallRanges = TRUE, extent = list('interactive', c(-5e+06, 5e+06, -5e+06, 5e+06)), method = 'centroid', cellType = 'hex')
+```
+This has returned the polygon that was drawn, in wkt format. 
+```
+> extentPoly
+[1] "POLYGON ((-2906193 4690015, -3110223 4376122, -3377032 4172092, -3769399 3873894, -4083291 3340276, -4067597 2728184, -2702163 -1509370, 782048.5 -4036208, 1425529 -3973429, 1802200 -3785093, 2163177 -2639384, 3622779 -2027293, 2900826 5396274, 578018.1 5207938, -2906193 4690015))"
+```
+Let's plot it.
+```
+plot(st_as_sfc(extentPoly, crs = st_crs(spListEA[[1]])), lwd = 2, border = 'red')
+plot(st_transform(epm:::worldmap, crs = st_crs(spListEA[[1]])), add = TRUE, lwd = 0.5)
+```
 
 ***
 
