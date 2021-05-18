@@ -151,6 +151,12 @@ addLegend(tamiasEPM4, location = 'bottom', ramp = sf::sf.colors(100), cex.axis =
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasInteractivePoly.png" width="400">
 
+Additionally, if you are using the interactive feature for a dataset that is much broader in extent then the extent that you would like, then it might be hard to accurately draw your extent. 
+In this case, you can further specify some x and y limits on the interactive map by specifying
+```
+extent = list('interactive', c(xmin, xmax, ymin, ymax))
+```
+...where you would provide min and max coordinates for the interactive map. 
 ***
 
 ## `percentWithin`: Provide a filter for species inclusion.
