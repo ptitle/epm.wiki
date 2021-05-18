@@ -190,6 +190,20 @@ We can see a quick summary of the epmGrid object
 ```
 This tells us that this epmGrid object's primary metric is species richness (since we haven't done any morphological or phylogenetic analyses yet). We can see that we are using hexagonal grid cells, we are told the resolution and the projection information. We have not yet added any morphological or phylogenetic data.
 
+Let's also create an epmGrid object with square grid cells for comparison.
+```
+> squareEPM <- createEPMgrid(spListEA, resolution = 50000, retainSmallRanges = TRUE, extent = extentPoly, method = 'centroid', cellType = 'square')
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=13s  
+2 small-ranged species were preserved:
+	Marmota_vancouverensis
+	Urocitellus_brunneus
+
+100 species are being dropped.
+
+> plot(squareEPM)
+```
+
+
 ***
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
