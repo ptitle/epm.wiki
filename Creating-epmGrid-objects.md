@@ -202,7 +202,7 @@ Let's also create an epmGrid object with square grid cells for comparison.
 
 > plot(squareEPM)
 ```
-
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelsFirstEPMsq.png" width="600">
 
 ***
 
