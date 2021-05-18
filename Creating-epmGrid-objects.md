@@ -1,3 +1,12 @@
+_**On this page:**_
++ [What is an `epmGrid` object?](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#what-is-an-epmgrid-object)
++ [Creating an `epmGrid` object from range polygons](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object-from-range-polygons)
++ [A brief description of the options](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#a-brief-description-of-the-arguments-in-createepmgrid)
++ [Creating the `epmGrid` object](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object)
++ [Adding trait or phylogenetic data](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#adding-trait-and-phylogenetic-information)
+
+*** 
+
 ### What is an `epmGrid` object?
 The core R object in the epm package is an object of class `epmGrid`. 
 
