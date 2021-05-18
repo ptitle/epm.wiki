@@ -243,6 +243,57 @@ Callosciurus_finlaysonii   -0.1314674 -0.03686896 -0.1600718 0.011931661 -0.1171
 
 ```
 
+It is critical that the same taxonomy be applied to all datasets, otherwise species will be dropped, or assigned to the wrong data. Here, we will apply the same synonymy changes so that these data match our geographic range data.
+
+```
+> rownames(traits) <- gsub('^Neotamias', 'Tamias', rownames(traits))
+> tree$tip.label <- gsub('^Neotamias', 'Tamias', tree$tip.label)
+
+> rownames(traits) <- gsub('\\s+', '_', rownames(traits))
+> tree$tip.label <- gsub('\\s+', '_', tree$tip.label)
+
+# How many species are shared between our geographic data and our trait or phylo data?
+> length(intersect(rownames(traits), names(spListEA)))
+[1] 116
+> length(intersect(tree$tip.label, names(spListEA)))
+[1] 131
+```
+
+We can now add these datasets to the epmGrid object.
+Because the trait and phylo datasets contain more species than just the North American squirrel species that we have in our epmGrid object, only overlapping species will be kept. 
+```
+> squirrelEPM <- addTraits(squirrelEPM, traits)
+Warning message:
+In addTraits(squirrelEPM, traits) :
+  99 species were dropped from the trait data because they lack geographic data.
+
+> nrow(traits)
+[1] 168
+> squirrelEPM <- addPhylo(squirrelEPM, tree)
+Warning message:
+In addPhylo(squirrelEPM, tree) :
+  122 species were pruned from the phylogeny because they lack geographic data.
+```
+And now when we look at the summary, we should see these new additions.
+```
+> squirrelEPM
+
+	Summary of epm object:
+
+	metric: spRichness 
+	grid type:  hexagon 
+	number of grid cells: 9063 
+	grid resolution: 50000 by 50000 
+	projected: TRUE 
+	crs: +proj=aea +lat_1=20 +lat_2=60 +lat_0=40 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs 
+
+	number of unique species: 87 (richness range: 1 - 12) 
+	data present: Yes 
+	number of species shared between data and grid: 69 
+	phylogeny present: Yes 
+	number of species shared between phylogeny and grid: 71
+```
+
 ***
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
