@@ -144,6 +144,46 @@ Let's plot it.
 plot(st_as_sfc(extentPoly, crs = st_crs(spListEA[[1]])), lwd = 2, border = 'red')
 plot(st_transform(epm:::worldmap, crs = st_crs(spListEA[[1]])), add = TRUE, lwd = 0.5)
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelsExtent.png" width="400">
+
+So that we can rerun this code in the future and use the same extent, let's copy/paste it here.
+```
+extentPoly <- "POLYGON ((-2906193 4690015, -3110223 4376122, -3377032 4172092, -3769399 3873894, -4083291 3340276, -4067597 2728184, -2702163 -1509370, 782048.5 -4036208, 1425529 -3973429, 1802200 -3785093, 2163177 -2639384, 3622779 -2027293, 2900826 5396274, 578018.1 5207938, -2906193 4690015))"
+```
+
+We will now run the function again, but provide the extent polygon.
+```
+> squirrelEPM <- createEPMgrid(spListEA, resolution = 50000, retainSmallRanges = TRUE, extent = extentPoly, method = 'centroid', cellType = 'hex')
+  |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02m 53s
+3 small-ranged species were preserved:
+	Marmota_vancouverensis
+	Tamiasciurus_mearnsi
+	Urocitellus_brunneus
+
+100 species are being dropped.
+
+> plot(squirrelEPM)
+```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelsFirstEPM.png" width="400">
+
+We can see a quick summary of the epmGrid object
+```
+> squirrelEPM
+
+	Summary of epm object:
+
+	metric: spRichness 
+	grid type:  hexagon 
+	number of grid cells: 9063 
+	grid resolution: 50000 by 50000 
+	projected: TRUE 
+	crs: +proj=aea +lat_1=20 +lat_2=60 +lat_0=40 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs 
+
+	number of unique species: 87 (richness range: 1 - 12) 
+	data present: No 
+	phylogeny present: No 
+```
+This tells us that this epmGrid object's primary metric is species richness (since we haven't done any morphological or phylogenetic analyses yet). We can see that we are using hexagonal grid cells, we are told the resolution and the projection information. We have not yet added any morphological or phylogenetic data.
 
 ***
 
