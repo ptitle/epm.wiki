@@ -164,7 +164,7 @@ We will now run the function again, but provide the extent polygon.
 
 > plot(squirrelEPM)
 ```
-<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelsFirstEPM.png" width="400">
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelsFirstEPM.png" width="600">
 
 We can see a quick summary of the epmGrid object
 ```
