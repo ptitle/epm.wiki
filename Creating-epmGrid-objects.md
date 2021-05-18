@@ -93,6 +93,11 @@ We will also make some changes to some of the taxonomy so that it matches with t
 ```
 names(spList) <- gsub('Neotamias', 'Tamias', names(spList))
 names(spListEA) <- gsub('Neotamias', 'Tamias', names(spListEA))
+
+# Replace all spaces with underscores (not strictly necessary, but this will match the phylogenetic data later on)
+names(spList) <- gsub('\\s+', '_', names(spList))
+names(spListEA) <- gsub('\\s+', '_', names(spListEA))
+
 ```
 
 At this stage, we have range polygons for 187 squirrel species and we are ready to use the `epm` package. [Click here](https://github.com/ptitle/epm/wiki/1a.-Creating-epmGrids-from-sp-objects) to see R code that does the same thing as above, but with SpatialPolygons and the `sp` package, rather than the `sf` package.
