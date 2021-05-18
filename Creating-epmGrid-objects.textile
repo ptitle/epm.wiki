@@ -212,7 +212,13 @@ Let's also create an epmGrid object with square grid cells for comparison.
 
 Now that we've created our epmGrid object, we can add add additional data, such as trait data and/or a phylogeny.
 
-First, we will read in a phylogeny and morphometric dataset for North American squirrels. We will use the `ape` package for phylogeny handling.
+The `epm` package allows us to add a phylogeny to the epmGrid object, in the form of a tree of class `phylo`. 
+In terms of trait data, 3 options are possible:
+- a single named vector (univariate data)
+- a table with traits as columns (species names as rownames)
+- a pairwise distance matrix (species names as row and column names)
+
+Here, we will read in a phylogeny and morphometric dataset for squirrels. We will use the `ape` package for phylogeny handling.
 
 ```
 > library(ape)
