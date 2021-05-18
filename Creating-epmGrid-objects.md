@@ -103,6 +103,7 @@ names(spListEA) <- gsub('\\s+', '_', names(spListEA))
 At this stage, we have range polygons for 187 squirrel species and we are ready to use the `epm` package. [Click here](https://github.com/ptitle/epm/wiki/1a.-Creating-epmGrids-from-sp-objects) to see R code that does the same thing as above, but with SpatialPolygons and the `sp` package, rather than the `sf` package.
 
 ***
+### A brief description of the arguments in `createEPMgrid()`
 
 The function `createEPMgrid()` will take range polygons and create an `epmGrid` object.
 This involves a number of options to consider. We will list the arguments in `createEPMgrid()` and briefly explain what options there are to choose from. You will find further demonstrations of the different options elsewhere on this wiki. 
@@ -133,6 +134,8 @@ On the other hand, square grid cell might be preferable if you are working at a 
 **percentWithin:** This is an optional filter that will calculate the percent of each species' range that is within the analysis extent, and will exclude species if the percent area is below this threshold. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#percentwithin-provide-a-filter-for-species-inclusion)
 
 ***
+### Creating an epmGrid object
+
 Now that we've seen a brief explanation of the available options, **we will now create an epmGrid object**. We will set the resolution to 50km, we will opt to retain small-ranged species that would otherwise be lost, we will use hexagonal cells. 
 
 First, let's use the interactive extent drawing feature. We'll also provide some bounds since it's hard to draw an extent for a global dataset:
@@ -203,6 +206,42 @@ Let's also create an epmGrid object with square grid cells for comparison.
 > plot(squareEPM)
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelsFirstEPMsq.png" width="600">
+
+***
+### Adding trait and phylogenetic information
+
+Now that we've created our epmGrid object, we can add add additional data, such as trait data and/or a phylogeny.
+
+First, we will read in a phylogeny and morphometric dataset for North American squirrels. We will use the `ape` package for phylogeny handling.
+
+```
+> library(ape)
+
+> tree <- read.nexus('consensus_130528.nex')
+> traits <- read.csv('Species_,means_Shape_nexusNames.csv', stringsAsFactors = FALSE, row.names = 1, header = FALSE)
+
+> tree
+Phylogenetic tree with 193 tips and 192 internal nodes.
+
+Tip labels:
+  Aplodontia_rufa, Glis_glis, Graphiurus_murinus, Muscardinus_avellanarius, Sciurus_niger, Sciurus_griseus, ...
+
+Rooted; includes branch lengths.
+
+> traits[1:10, 1:5]
+                                   V2          V3         V4          V5         V6
+Aeretes_melanopterus       -0.1472243 -0.02351242 -0.1402814 0.008184952 -0.1132772
+Aeromys_tephromelas        -0.1495352 -0.03046051 -0.1537216 0.003249341 -0.1177951
+Ammospermophilus_harrisii  -0.1525632 -0.02365629 -0.1626861 0.013549929 -0.1186071
+Ammospermophilus_interpres -0.1533976 -0.02345726 -0.1652115 0.017189084 -0.1229425
+Ammospermophilus_leucurus  -0.1522449 -0.02332345 -0.1642354 0.013643174 -0.1208897
+Atlantoxerus_getulus       -0.1466143 -0.02463764 -0.1589840 0.015588087 -0.1151848
+Belomys_pearsonii          -0.1537330 -0.02435239 -0.1560778 0.007216735 -0.1143427
+Callosciurus_caniceps      -0.1389825 -0.03543532 -0.1626198 0.012463660 -0.1113677
+Callosciurus_erythraeus    -0.1408538 -0.03136944 -0.1578735 0.013161121 -0.1159358
+Callosciurus_finlaysonii   -0.1314674 -0.03686896 -0.1600718 0.011931661 -0.1171905
+
+```
 
 ***
 
