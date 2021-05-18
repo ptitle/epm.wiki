@@ -5,6 +5,8 @@ _**On this page:**_
 + [Creating the `epmGrid` object](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object)
 + [Adding trait or phylogenetic data](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#adding-trait-and-phylogenetic-information)
 
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
+
 *** 
 
 ### What is an `epmGrid` object?
