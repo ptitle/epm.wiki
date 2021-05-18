@@ -14,7 +14,13 @@ Although not required, the `epm` package is enhanced by the presence of the R pa
 ## Table of contents
 _**1. Creating epmGrid objects**_
 * [Main demo](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects)
-* * [Preparing range polygons from SpatialPolygons objects](https://github.com/ptitle/epm/wiki/Creating-epmGrids-from-sp-objects)
+* * [What is an `epmGrid` object?](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#what-is-an-epmgrid-object)
+* * [Creating an `epmGrid` object from range polygons](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object-from-range-polygons)
+* * * [Preparing range polygons from SpatialPolygons objects (instead of sf objects)](https://github.com/ptitle/epm/wiki/Creating-epmGrids-from-sp-objects)
+* * [A brief description of the options](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#a-brief-description-of-the-arguments-in-createepmgrid)
+* * [Creating the `epmGrid` object](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object)
+* * [Adding trait or phylogenetic data](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#adding-trait-and-phylogenetic-information)
+
 * [in-depth exploration of options in `createEPMgrid()`](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options)
 * * [polygon-to-grid conversion method](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#method-how-is-a-species-range-translated-into-a-set-of-grid-cells)
 * * [handling of small-ranged species](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#retainsmallranges-how-to-handle-species-with-small-geographic-ranges)
