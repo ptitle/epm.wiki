@@ -194,5 +194,6 @@ squirrelPtsEPM100 <- createEPMgrid(spPtsListEA, resolution = 100000, retainSmall
 
 plot(squirrelPtsEPM100)
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/epmGridFromPts.png" width="600">
 
 
