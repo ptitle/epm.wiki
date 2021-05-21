@@ -18,6 +18,7 @@ _**1. Creating epmGrid objects**_
 * * [Creating an `epmGrid` object from range polygons](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object-from-range-polygons)
 * * * [Preparing range polygons from SpatialPolygons objects (instead of sf objects)](https://github.com/ptitle/epm/wiki/Creating-epmGrids-from-sp-objects)
 * * [A brief description of the options](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#a-brief-description-of-the-arguments-in-createepmgrid)
+* * [Creating `epmGrid` objects from point occurrences](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects-from-point-occurrences)
 * * [Creating the `epmGrid` object](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object)
 * * [Adding trait or phylogenetic data](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#adding-trait-and-phylogenetic-information)
 
