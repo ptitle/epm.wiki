@@ -188,9 +188,9 @@ We will reuse the same extent polygon we drew for the IUCN range analysis.
 ```
 extentPoly <- "POLYGON ((-2906193 4690015, -3110223 4376122, -3377032 4172092, -3769399 3873894, -4083291 3340276, -4067597 2728184, -2702163 -1509370, 782048.5 -4036208, 1425529 -3973429, 1802200 -3785093, 2163177 -2639384, 3622779 -2027293, 2900826 5396274, 578018.1 5207938, -2906193 4690015))"
 ```
-And now we can generate an epmGrid object from these occurrences. Here I chose a resolution of 100km. Some of the options, such as `method`, don't apply since points are either in a cell or not in a cell. That is the only criterion.
+And now we can generate an epmGrid object from these occurrences. Here I chose a resolution of 100km. Some of the options, such as `method` and `retainSmallRanges`, don't apply since points are either in a cell or not in a cell. That is the only criterion.
 ```
-squirrelPtsEPM100 <- createEPMgrid(spPtsListEA, resolution = 100000, retainSmallRanges = TRUE, extent = extentPoly, method = 'centroid', cellType = 'hex')
+squirrelPtsEPM100 <- createEPMgrid(spPtsListEA, resolution = 100000, extent = extentPoly, cellType = 'hex')
 
 plot(squirrelPtsEPM100)
 ```
