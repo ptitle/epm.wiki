@@ -196,4 +196,6 @@ plot(squirrelPtsEPM100)
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/epmGridFromPts.png" width="600">
 
+***
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
 
