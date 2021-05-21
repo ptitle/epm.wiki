@@ -30,6 +30,8 @@ We will present the following demonstration based on mammal range polygons downl
 
 _More specifically, we will focus our examples on North American squirrels._ 
 
+To see a demonstration of how to create an epmGrid object from point occurrences instead of from range polygons, [see here](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects-from-point-occurrences).
+
 ### Preparing the range polygons for the epm package
 
 We will handle spatial data in R using the `sf` package. However, if you are not as familiar with `sf` and are more comfortable working SpatialPolygons objects via the `sp` package, that's ok! An alternative script will be linked below that uses SpatialPolygons rather than sf objects. 
