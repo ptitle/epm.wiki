@@ -62,7 +62,7 @@ The `binomial` field contains the taxon names. Make sure the taxon field is of m
 As we are focusing on North American squirrels, we will identify all the relevant species using a bit of regular expression. Here, any taxon names that contains any of the listed terms will be returned (the `|` implies "or").
 ```
 > allsp <- unique(mammals$binomial)
-> squirrelSp <- grep("Spermophilus|Citellus|Tamias|Sciurus|Glaucomys|Marmota|Cynomys\\s", allsp, value = TRUE, ignore.case = TRUE)
+> squirrelSp <- grep("Spermophilus\\s|Citellus\\s|Tamias\\s|Sciurus\\s|Glaucomys\\s|Marmota\\s|Cynomys\\s", allsp, value = TRUE, ignore.case = TRUE)
 > head(squirrelSp)
 [1] "Ammospermophilus nelsoni" "Callosciurus adamsi"      "Callosciurus albescens"  
 [4] "Callosciurus baluensis"   "Callosciurus caniceps"    "Callosciurus erythraeus" 
