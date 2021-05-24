@@ -226,6 +226,7 @@ map1 <- plotSpRange(squirrelEPM, taxon = 'Tamias_dorsalis', lwd = 0.2)
 map2 <- plotSpRange(squareEPM, taxon = 'Tamias_dorsalis')
 tmap::tmap_arrange(map1, map2)
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelEPM_plot1sp.png" width="700">
 
 ***
 ### Adding trait and phylogenetic information
