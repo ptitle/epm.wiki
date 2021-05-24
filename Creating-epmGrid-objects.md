@@ -220,6 +220,13 @@ Let's also create an epmGrid object with square grid cells for comparison.
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/squirrelsFirstEPMsq.png" width="600">
 
+We can also see how a particular species is encoded in the epmGrid object. This can be helpful for confirming that this worked as expected.
+```
+map1 <- plotSpRange(squirrelEPM, taxon = 'Tamias_dorsalis', lwd = 0.2)
+map2 <- plotSpRange(squareEPM, taxon = 'Tamias_dorsalis')
+tmap::tmap_arrange(map1, map2)
+```
+
 ***
 ### Adding trait and phylogenetic information
 
