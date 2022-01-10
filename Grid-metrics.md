@@ -42,6 +42,7 @@ Since both numerator and denominator are measures that only make sense if you ha
 ```
 xx <- customGridMetric(squirrelEPM, fun = f, minTaxCount = 2, metricName = 'disparityToAgeRatio')
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/disparityAgeRatio_example.png" width="400">
 
 ### Turnover metrics
 
@@ -61,6 +62,8 @@ For instance, let's calculate taxonomic turnover for North American squirrels
 ```
 xx <- betadiv_taxonomic(squirrelEPM, radius = 100000)
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/taxTurnover_example.png" width="400">
+
 ***
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
