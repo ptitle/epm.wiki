@@ -16,6 +16,7 @@ For instance, one can calculate Faith's phylogenetic diversity across grid cells
 ```
 xx <- gridMetrics(squirrelEPM, metric = 'pd')
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/pd_example.png" width="400">
 If we have multivariate shape data, we can calculate shape disparity, for instance:
 ```
 xx <- gridMetrics(squirrelEPM, metric = 'disparity')
