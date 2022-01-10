@@ -17,10 +17,13 @@ For instance, one can calculate Faith's phylogenetic diversity across grid cells
 xx <- gridMetrics(squirrelEPM, metric = 'pd')
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/pd_example.png" width="400">
+
 If we have multivariate shape data, we can calculate shape disparity, for instance:
 ```
 xx <- gridMetrics(squirrelEPM, metric = 'disparity')
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/disparity_example.png" width="400">
+
 To implement metrics that are not available in the `gridMetrics()` function, you can specify your own function that will be applied to the set of taxa found in each grid cell.
 
 Let's say we were curious about the ratio of morphological disparity to the age of the phylogenetic node uniting the taxa found in each grid cell (this is a contrived example for demonstration purposes). 
