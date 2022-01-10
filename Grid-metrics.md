@@ -1,6 +1,6 @@
 _**On this page:**_
-+ [Per-cell grid metrics](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#what-is-an-epmgrid-object)
-+ [Turnover metrics](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object-from-range-polygons)
++ [Per-cell grid metrics](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
++ [Turnover metrics](https://github.com/ptitle/epm/wiki/Grid-metrics#turnover-metrics)
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
 
