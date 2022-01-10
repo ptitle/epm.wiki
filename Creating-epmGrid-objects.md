@@ -318,7 +318,29 @@ And now when we look at the summary, we should see these new additions.
 	phylogeny present: Yes 
 	number of species shared between phylogeny and grid: 71
 ```
+When adding trait data to an epmGrid object, only trait taxa that already exist in the epmGrid object are kept, and similarly, only taxa shared between the epmGrid object and a phylogeny are kept when adding in a tree. However, this means that the epmGrid object may contain information for taxa that are not shared across the trait and phylogenetic datasets.
 
+If it is important to have only the set of taxa that are common across all datasets, we can do the following:
+```
+> reduceToCommonTaxa(squirrelEPM)
+
+	Summary of epm object:
+
+	metric: spRichness 
+	grid type:  hexagon 
+	number of grid cells: 8849 
+	grid resolution: 50000 by 50000 
+	projected: TRUE 
+	crs: +proj=aea +lat_1=20 +lat_2=60 +lat_0=40 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs 
+
+	number of unique species: 69 (richness range: 1 - 12) 
+	data present: Yes 
+	number of species shared between data and grid: 69 
+	phylogeny present: Yes 
+	number of species shared between phylogeny and grid: 69
+
+```
+You can see that now there are fewer taxa that are shared between the phylogeny and the grid, and importantly, only taxa that have all data types are retained. 
 ***
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
