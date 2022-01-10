@@ -79,10 +79,8 @@ The mammal ranges are currently all combined into a multipolygon object. We will
 + }
 ```
 
-Although we won't go into detail here as to the how and why, polygons can potentially have geometry issues -- that is, there may be issues with the topology of the polygons, and this can have undesirable effects downstream. We will demonstrate one way to address this potential problem using the lwgeom package. Here, we will test each range polygon for problems, and attempt to repair the polygon if need be.
+Although we won't go into detail here as to the how and why, polygons can potentially have geometry issues -- that is, there may be issues with the topology of the polygons, and this can have undesirable effects downstream. We will demonstrate one way to address this potential problem. Here, we will test each range polygon for problems, and attempt to repair the polygon if need be.
 ```
-library(lwgeom)
-
 > for (i in 1:length(spList)) {
 + 	if (!any(st_is_valid(spList[[i]]))) {
 + 		message('\trepairing poly ', i)
@@ -113,7 +111,7 @@ names(spListEA) <- gsub('\\s+', '_', names(spListEA))
 
 ```
 
-At this stage, we have range polygons for 187 squirrel species and we are ready to use the `epm` package. [Click here](https://github.com/ptitle/epm/wiki/1a.-Creating-epmGrids-from-sp-objects) to see R code that does the same thing as above, but with SpatialPolygons and the `sp` package, rather than the `sf` package.
+At this stage, we have range polygons for 187 squirrel species and we are ready to use the `epm` package. [Click here](https://github.com/ptitle/epm/wiki/Creating-epmGrids-from-sp-objects) to see R code that does the same thing as above, but with SpatialPolygons and the `sp` package, rather than the `sf` package.
 
 ***
 ### A brief description of the arguments in `createEPMgrid()`
@@ -123,18 +121,18 @@ This involves a number of options to consider. We will list the arguments in `cr
 
 **resolution:** We need to choose the size of the gridcells. The nature of the input data and the purpose of the research will dictate what a reasonable resolution should be.  Importantly, resolution is in the spatial units of the input data. As we projected our range polygons to an equal area projection, units are meters. We will set the resolution to 50km (= 50000 m).
 
-**method:** There are two options for determining whether a species range polygon should register in a given grid cell. With method 'centroid', a range polygon registers if it intersects the centroid coordinates of the grid cell. With method 'areaCutoff', a range polygon registers for a given cell if it covers xx% of that cell, where xx is supplied via the 'coverCutoff' input argument. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#method-how-is-a-species-range-translated-into-a-set-of-grid-cells)
+**method:** There are two options for determining whether a species range polygon should register in a given grid cell. With method 'centroid', a range polygon registers if it intersects the centroid coordinates of the grid cell. With method 'percentOverlap', a range polygon registers for a given cell if it covers xx% of that cell, where xx is supplied via the 'percentThreshold' input argument. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#method-how-is-a-species-range-translated-into-a-set-of-grid-cells)
 
 **cellType:** We can choose between hexagonal and square grid cells. Hexagonal grid cells are preferable for several reasons: 
 1. Each cell has a clear set of 6 neighboring cells, which is good for turnover metrics, 
-2. hexagonal grids more can more naturally follow contours and irregular shapes and provide nice map aesthetics, and 
+2. hexagonal grids can more naturally follow contours and irregular shapes and provide nice map aesthetics, and 
 3. if working with unprojected data, hexagonal grid cells can be of different sizes. 
 
 On the other hand, square grid cell might be preferable if you are working at a very high spatial resolution, as raster data storage is more efficient. Square grid cells might also be preferable if you intend to work with other raster datasets, such that the grid cells align. 
 
 [Some of these differences can be seen in the graphic associated with the first extent example.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#method-how-is-a-species-range-translated-into-a-set-of-grid-cells)
 
-**retainSmallRanges:** an option where if a species has a range that is smaller than a single grid cell, it might get dropped because it registers nowhere (either because it does not overlap any cell midpoint coordinates or because it occupies too little any cell's area). If this option is set to TRUE, then the species will still register in the cell that it most occupies. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#retainsmallranges-how-to-handle-species-with-small-geographic-ranges)
+**retainSmallRanges:** an option where if a species has a range that is smaller than a single grid cell, it might get dropped because it registers nowhere (either because it does not overlap any cell midpoint coordinates or because it occupies too little of any cell's area). If this option is set to TRUE, then the species will still register in the cell that it most occupies. [More details can be found here.](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#retainsmallranges-how-to-handle-species-with-small-geographic-ranges)
 
 **extent:** The extent of the epmGrid object can be specified a number of ways:
 * If `extent = 'auto'`, then the full extent of the input data will be used.
@@ -172,7 +170,7 @@ So that we can rerun this code in the future and use the same extent, let's copy
 extentPoly <- "POLYGON ((-2906193 4690015, -3110223 4376122, -3377032 4172092, -3769399 3873894, -4083291 3340276, -4067597 2728184, -2702163 -1509370, 782048.5 -4036208, 1425529 -3973429, 1802200 -3785093, 2163177 -2639384, 3622779 -2027293, 2900826 5396274, 578018.1 5207938, -2906193 4690015))"
 ```
 
-We will now run the function again, but provide the extent polygon.
+We will now run the function again, but this time provide the extent polygon.
 ```
 > squirrelEPM <- createEPMgrid(spListEA, resolution = 50000, retainSmallRanges = TRUE, extent = extentPoly, method = 'centroid', cellType = 'hex')
   |++++++++++++++++++++++++++++++++++++++++++++++++++| 100% elapsed=02m 53s
@@ -204,7 +202,7 @@ We can see a quick summary of the epmGrid object
 	data present: No 
 	phylogeny present: No 
 ```
-This tells us that this epmGrid object's primary metric is species richness (since we haven't done any morphological or phylogenetic analyses yet). We can see that we are using hexagonal grid cells, we are told the resolution and the projection information. We have not yet added any morphological or phylogenetic data.
+This tells us that this epmGrid object's primary metric is species richness (since we haven't done any morphological or phylogenetic analyses yet). We can see that we are using hexagonal grid cells, we are shown the resolution and the projection information. We have not yet added any morphological or phylogenetic data.
 
 Let's also create an epmGrid object with square grid cells for comparison.
 ```
@@ -231,7 +229,7 @@ tmap::tmap_arrange(map1, map2)
 ***
 ### Adding trait and phylogenetic information
 
-Now that we've created our epmGrid object, we can add add additional data, such as trait data and/or a phylogeny.
+Now that we've created our epmGrid object, we can add additional data, such as trait data and/or a phylogeny.
 
 The `epm` package allows us to add a phylogeny to the epmGrid object, in the form of a tree of class `phylo`. 
 In terms of trait data, 3 options are possible:
@@ -320,7 +318,29 @@ And now when we look at the summary, we should see these new additions.
 	phylogeny present: Yes 
 	number of species shared between phylogeny and grid: 71
 ```
+When adding trait data to an epmGrid object, only trait taxa that already exist in the epmGrid object are kept, and similarly, only taxa shared between the epmGrid object and a phylogeny are kept when adding in a tree. However, this means that the epmGrid object may contain information for taxa that are not shared across the trait and phylogenetic datasets.
 
+If it is important to have only the set of taxa that are common across all datasets, we can do the following:
+```
+> reduceToCommonTaxa(squirrelEPM)
+
+	Summary of epm object:
+
+	metric: spRichness 
+	grid type:  hexagon 
+	number of grid cells: 8849 
+	grid resolution: 50000 by 50000 
+	projected: TRUE 
+	crs: +proj=aea +lat_1=20 +lat_2=60 +lat_0=40 +lon_0=-96 +x_0=0 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs 
+
+	number of unique species: 69 (richness range: 1 - 12) 
+	data present: Yes 
+	number of species shared between data and grid: 69 
+	phylogeny present: Yes 
+	number of species shared between phylogeny and grid: 69
+
+```
+You can see that now there are fewer taxa that are shared between the phylogeny and the grid, and importantly, only taxa that have all data types are retained. 
 ***
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
