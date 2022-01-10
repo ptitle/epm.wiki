@@ -1,6 +1,14 @@
+_**On this page:**_
++ [Per-cell grid metrics](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#what-is-an-epmgrid-object)
++ [Turnover metrics](https://github.com/ptitle/epm/wiki/Creating-epmGrid-objects#creating-an-epmgrid-object-from-range-polygons)
+
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
+
+*** 
+
 In the epm package, there are two types of diversity metrics that can be calculated: (1) metrics calculated for individual grid cells, and (2) metrics that evaluate differences across neighborhoods of grid cells. 
 
-## Per-cell grid metrics
+### Per-cell grid metrics
 
 For per-cell grid metrics, taxonomic/phenotypic/phylogenetic information is summarized according to which species are found in a particular grid cell. A number of diversity metrics have been implemented in the function `gridMetrics()`. It is also possible to implement other metrics using the function `customGridMetric()`.
 
@@ -31,7 +39,7 @@ Since both numerator and denominator are measures that only make sense if you ha
 xx <- customGridMetric(squirrelEPM, fun = f, minTaxCount = 2, metricName = 'disparityToAgeRatio')
 ```
 
-## Turnover metrics
+### Turnover metrics
 
 Diversity metrics can also be calculated that consider differences between grid cells and their neighbors. It is possible to quantify local turnover in terms of species composition (`betadiv_taxonomic()`), in terms of phylogenetic structure (`betadiv_phylogenetic()`) and in terms of morphological shape disparity (`betadiv_disparity()`). 
 
@@ -43,9 +51,12 @@ For hexagonal cells, this is what that would look like:
 And for square cells:
 
 
-For taxonomic and phylogenetic turnover, we've implemented the multi-site formulas from Baselga (2010 [https://doi.org/10.1111/j.1466-8238.2009.00490.x], 2012 [https://onlinelibrary.wiley.com/doi/10.1111/j.1466-8238.2011.00756.x]) and Leprieur et al. 2012 [https://doi.org/10.1371/journal.pone.0042760] that define two additive components that together represent overall turnover. The nestedness component represents turnover that is due to differences in richness, whereas the turnover component represents turnover that is not due to differences in richness.
+For taxonomic and phylogenetic turnover, we've implemented the multi-site formulas from Baselga ([2010](https://doi.org/10.1111/j.1466-8238.2009.00490.x), [2012](https://onlinelibrary.wiley.com/doi/10.1111/j.1466-8238.2011.00756.x)) and [Leprieur et al. 2012](https://doi.org/10.1371/journal.pone.0042760) that define two additive components that together represent overall turnover. The nestedness component represents turnover that is due to differences in richness, whereas the turnover component represents turnover that is not due to differences in richness.
 
 For instance, let's calculate taxonomic turnover for North American squirrels
-`
+```
 xx <- betadiv_taxonomic(squirrelEPM, radius = 100000)
-`
+```
+***
+
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
