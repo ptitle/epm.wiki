@@ -64,6 +64,19 @@ xx <- betadiv_taxonomic(squirrelEPM, radius = 100000)
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/taxTurnover_example.png" width="400">
 
+You can also calculate dissimilarity in taxonomic or phylogenetic diversity from some focal location to all other grid cells. 
+
+For instance, let's pick a location and provide it as a set of focal coordinates:
+```
+pt <- data.frame(matrix(c(-110, 39), nrow = 1))
+pt <- st_as_sf(pt, coords = 1:2, crs = 4326)
+
+# convert to our coordinate system
+pt <- st_transform(pt, attributes(squirrelEPM)$crs)
+
+xx <- betadiv_taxonomic(squirrelEPM, radius = 100000, focalCoord = pt)
+```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/taxTurnover_focalPoint.png" width="400">
 ***
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
