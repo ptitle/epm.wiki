@@ -51,10 +51,10 @@ Diversity metrics can also be calculated that consider differences between grid 
 For these metrics, a radius must be specified that defines which grid cells will be considered as neighbors for each focal cell. 
 
 For hexagonal cells, this is what that would look like:
-
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/movingWindow_hex.png" width="700">
 
 And for square cells:
-
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/movingWindow_square.png" width="700">
 
 For taxonomic and phylogenetic turnover, we've implemented the multi-site formulas from Baselga ([2010](https://doi.org/10.1111/j.1466-8238.2009.00490.x), [2012](https://onlinelibrary.wiley.com/doi/10.1111/j.1466-8238.2011.00756.x)) and [Leprieur et al. 2012](https://doi.org/10.1371/journal.pone.0042760) that define two additive components that together represent overall turnover. The nestedness component represents turnover that is due to differences in richness, whereas the turnover component represents turnover that is not due to differences in richness.
 
