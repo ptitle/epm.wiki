@@ -77,6 +77,7 @@ pt <- st_transform(pt, attributes(squirrelEPM)$crs)
 xx <- betadiv_taxonomic(squirrelEPM, radius = 100000, focalCoord = pt)
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/taxTurnover_focalPoint.png" width="400">
+
 ***
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
