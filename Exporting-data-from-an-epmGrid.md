@@ -130,6 +130,12 @@ The column headers are pulled from the input data, but may not always be informa
 > dim(xx)
 [1] 1000    6
 ```
+It might be desirable to retain the coordinates for use in a complementary analysis, or to make this repeatable. You can save the coordinates (write them to a file), and then supply them to the tableFromEpmGrid function.
+```
+sampleCoords <- as.matrix(xx[,1:2])
+xx2 <- tableFromEpmGrid(squirrelEPM, morphDisp, pd, topoComplexityPoly, coords = sampleCoords)
+```
+
 From, here we could run spatial autoregressive models, GAM's or other statistical approaches that account for spatial autocorrelation.
 ***
 
