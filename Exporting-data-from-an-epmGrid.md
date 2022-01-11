@@ -103,6 +103,7 @@ topoComplexityPoly <- rasterToGrid(topoComplexity, squirrelEPM)
 plot(topoComplexity, xlim = st_bbox(squirrelEPM[[1]])[c(1,3)], ylim = st_bbox(squirrelEPM[[1]])[c(2,4)], col = sf.colors(100), legend = FALSE)
 plot(topoComplexityPoly, reset = FALSE, key.pos = NULL, lwd = 0.25, main = NULL)
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/topoComplexity.png" width="400">
 
 Now let's run the epm function:
 ```
