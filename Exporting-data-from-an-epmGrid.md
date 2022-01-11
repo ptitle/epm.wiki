@@ -1,6 +1,6 @@
 _**On this page:**_
-+ [Exporting a site-by-species matrix](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
-+ [Exporting data for statistical analyses](https://github.com/ptitle/epm/wiki/Grid-metrics#turnover-metrics)
++ [Exporting a site-by-species matrix](https://github.com/ptitle/epm/wiki/Exporting-data-from-an-epmGrid#exporting-a-site-by-species-matrix)
++ [Exporting data for statistical analyses](https://github.com/ptitle/epm/wiki/Exporting-data-from-an-epmGrid#exporting-grid-cell-data-for-statistical-analyses)
 
 _**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
 
