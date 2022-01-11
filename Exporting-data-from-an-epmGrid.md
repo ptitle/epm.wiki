@@ -1,4 +1,10 @@
+_**On this page:**_
++ [Exporting a site-by-species matrix](https://github.com/ptitle/epm/wiki/Exporting-data-from-an-epmGrid#exporting-a-site-by-species-matrix)
++ [Exporting data for statistical analyses](https://github.com/ptitle/epm/wiki/Exporting-data-from-an-epmGrid#exporting-grid-cell-data-for-statistical-analyses)
 
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
+
+*** 
 
 ### Exporting a site-by-species matrix
 
@@ -103,6 +109,7 @@ topoComplexityPoly <- rasterToGrid(topoComplexity, squirrelEPM)
 plot(topoComplexity, xlim = st_bbox(squirrelEPM[[1]])[c(1,3)], ylim = st_bbox(squirrelEPM[[1]])[c(2,4)], col = sf.colors(100), legend = FALSE)
 plot(topoComplexityPoly, reset = FALSE, key.pos = NULL, lwd = 0.25, main = NULL)
 ```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/topoComplexity.png" width="1000">
 
 Now let's run the epm function:
 ```
@@ -123,4 +130,13 @@ The column headers are pulled from the input data, but may not always be informa
 > dim(xx)
 [1] 1000    6
 ```
+It might be desirable to retain the coordinates for use in a complementary analysis, or to make this repeatable. You can save the coordinates (write them to a file), and then supply them to the tableFromEpmGrid function.
+```
+sampleCoords <- as.matrix(xx[,1:2])
+xx2 <- tableFromEpmGrid(squirrelEPM, morphDisp, pd, topoComplexityPoly, coords = sampleCoords)
+```
+
 From, here we could run spatial autoregressive models, GAM's or other statistical approaches that account for spatial autocorrelation.
+***
+
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
