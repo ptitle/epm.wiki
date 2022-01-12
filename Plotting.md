@@ -1,3 +1,14 @@
+_**On this page:**_
++ [Handling of single-species cells](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
++ [Color palettes](https://github.com/ptitle/epm/wiki/Grid-metrics#turnover-metrics)
++ [Side-by-side maps](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
++ [Configuring the legend](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
++ [Adding to existing plots](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
++ [fastPoints](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
++ [Saving figures](https://github.com/ptitle/epm/wiki/Grid-metrics#per-cell-grid-metrics)
+
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
+
 ### What package is used for plotting?
 
 The main plotting function in the epm package, `plot.epmGrid`, has quite a few options. Let's explore some of them.
@@ -146,4 +157,8 @@ plot(tamiasEPM)
 dev.off()
 
 ```
+
+***
+
+_**[Link back to the table of contents.](https://github.com/ptitle/epm/wiki#table-of-contents)**_
 
