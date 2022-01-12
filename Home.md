@@ -29,7 +29,7 @@ _**1. Creating epmGrid objects**_
 * * [providing a cutoff for species inclusion](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#percentwithin-provide-a-filter-for-species-inclusion)
 * * [matching your epmGrid object to an existing raster object](https://github.com/ptitle/epm/wiki/createEPMgrid,-the-options#template-provide-all-details-via-a-raster)
 
-* [_**2. Diversity metrics**_](https://github.com/ptitle/epm/wiki/Grid-metrics)
-* [Plotting](https://github.com/ptitle/epm/wiki/Plotting)
-* [Exporting data](https://github.com/ptitle/epm/wiki/Exporting-data-from-an-epmGrid)
-* [Saving `epmGrid` objects](https://github.com/ptitle/epm/wiki/Saving-an-epmGrid-object)
+[_**2. Diversity metrics**_](https://github.com/ptitle/epm/wiki/Grid-metrics)
+[_**3. Plotting**_](https://github.com/ptitle/epm/wiki/Plotting)
+[_**4. Exporting data**_](https://github.com/ptitle/epm/wiki/Exporting-data-from-an-epmGrid)
+[_**5. Saving `epmGrid` objects**_](https://github.com/ptitle/epm/wiki/Saving-an-epmGrid-object)
