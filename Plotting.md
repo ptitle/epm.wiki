@@ -4,6 +4,7 @@ _**On this page:**_
 + [Side-by-side maps](https://github.com/ptitle/epm/wiki/Plotting#plotting-multiple-maps-side-by-side)
 + [Configuring the legend](https://github.com/ptitle/epm/wiki/Plotting#adding--configuring-a-legend)
 + [Adding to existing plots](https://github.com/ptitle/epm/wiki/Plotting#adding-to-an-existing-plot)
++ [Dynamic plots](https://github.com/ptitle/epm/wiki/Plotting#dynamic-plots)
 + [fastPoints](https://github.com/ptitle/epm/wiki/Plotting#fastpoints)
 + [Saving figures](https://github.com/ptitle/epm/wiki/Plotting#saving-a-figure)
 
