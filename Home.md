@@ -9,7 +9,7 @@ This provides us with the ability to calculate various metrics on a cell by cell
 The epm package will ultimately be hosted on CRAN, but for the time being, you can install it from this Github repository by running the following:
 `remotes::install_github('ptitle/epm')`
 
-Although not required, the `epm` package is enhanced by the presence of the R packages `data.table`, `tmap` and [`spdep`](https://cran.r-project.org/package=spdep). It is recommended that you install these as well.
+Although not required, the `epm` package is enhanced by the presence of the R packages [`data.table`](https://cran.r-project.org/package=data.table), [`tmap`](https://cran.r-project.org/package=tmap) and [`spdep`](https://cran.r-project.org/package=spdep). It is recommended that you install these as well.
 
 ## Table of contents
 _**1. Creating epmGrid objects**_
