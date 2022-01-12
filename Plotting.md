@@ -124,6 +124,9 @@ plot(squirrelEPM, add = TRUE, lwd = 0.1)
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/addToPlot2.png" width="600">
 
+### Dynamic plots
+
+If you have the `tmap` package and you set `basemap = 'interactive'`, then the plot will open up in your web browser on a dynamic basemap, and you will be able to pan and zoom. 
 
 ### fastPoints
 
