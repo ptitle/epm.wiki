@@ -12,6 +12,24 @@ For some diversity metrics, the metric doesn't make sense for cells with single 
 
 But if a diversity metric is calculated with the `customGridMetric()` function, then the plot function will not recognize it. Therefore, you should make your own determination and specify `ignoreSingleSpCells = TRUE/FALSE`. 
 
+### Color palettes
+
+It is possible to take advantage of color palettes available in other R packages, or to create your own by providing a set of named colors. 
+
+For instance, the [viridis package](https://cran.r-project.org/package=viridis) provides some popular color palettes. In fact, the default palette implemented in `plot.epmGrid` is a trimmed version of the turbo palette from viridis.
+
+```
+# with existing color palette
+library(viridis)
+plot(squirrelEPM, col = magma(100))
+```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/colors_viridis.png" width="600">
+
+```
+# with a set of named colors
+plot(squirrelEPM, col = c('midnight blue', 'dark blue' ,'dodger blue', 'deep sky blue', 'light sky blue'))
+```
+<img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/colors_named.png" width="600">
 
 ### Plotting multiple maps side-by-side
 
