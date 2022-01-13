@@ -32,7 +32,7 @@ The `createEPMgrid()` function allows you to supply information on the extent in
 + A **vector of values** in the form of `c(minX, maxX, minY, maxY)` can be provided, which would specify the bounding box for the extent. 
 + A **polygon** of class sf or SpatialPolygons can be supplied to the extent argument. In this case, not only is the bounding box of that polygon used, but the epmGrid object is masked to that polygon (i.e., grid cells within the bounding box but outside of the polygon will be ignored).
 + A **raster** of class SpatRaster or RasterLayer can be supplied to the extent argument. The bounding coordinates will be derived from this raster object (but nothing else, unlike with the use of `template`, see below).
-+ If **`extent = 'interactive'`**, then you will be provided the opportunity to draw your own extent. 
++ **Interactively**, where you will be provided the opportunity to draw your own extent. 
 
 See the following examples, using the built-in chipmunk dataset, which includes a list of 24 _Tamias_ species range polygons:
 
@@ -116,24 +116,24 @@ addLegend(tamiasEPM3, location = 'bottom', ramp = sf::sf.colors(100), ncolors = 
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentPoly.png" width="800">
 
-### 4. **extent = 'interactive'**
+### 4. **Interactive**
 
-This interactive option is meant to provide a convenient way to specify the extent graphically, without needing to sort out what coordinates define the desired extent. 
+The function `interactiveExtent` is meant to provide a convenient way to specify the extent graphically, without needing to sort out what coordinates define the desired extent. 
 
 This is a two-step process:
-* First, if `extent = 'interactive'` is specified, a coarse-grained species richness map with the full extent is plotted, and you can then click on this map, and with each click you will draw a polygon. Right-clicking anywhere on the map will close the polygon and end the interactive plotting (or if in RStudio, click "finish"). _This function call will return the polygon you drew, for future use_.
-* You can then repeat the function call, but instead of `extent = 'interactive'`, you can provide the polygon you drew in the previous step. 
+* First, you run the `interactiveExtent()` function, where a coarse-grained species richness map with the full extent is plotted, and you can then click on this map, and with each click you will draw a polygon. Right-clicking anywhere on the map will close the polygon and end the interactive plotting (or if in RStudio, click "finish"). _This function call will return the polygon you drew, for future use_. It will return your extent in two formats: As a sf polygon, and as a WKT string. A good strategy for maintaining reproducibility might be to copy/paste the WKT string that is returned into your R script. This way, you can read it back in and use it as the extent in the future. 
+* You can then call the `createEPMgrid()` function, but provide your extent to the `extent` argument.
 
 Step 1: Interactively draw the extent polygon.
 ```
-extentPoly <- createEPMgrid(tamiasPolyList, resolution = 50000, cellType = 'hexagon', method = 'centroid', extent = 'interactive')
+extentPoly <- interactiveExtent(tamiasPolyList)
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasExtentInteractiveSelection.png" width="400">
 
-Be sure to direct this to a new variable name, as the drawn polygon will be returned (in wkt format):
+Be sure to direct this to a new variable name, as the drawn polygon will be returned:
 
 ```
-> extentPoly
+> extentPoly$wkt
 [1] "POLYGON ((-2266561 2100253, -2404525 964062.4, -2594908 -109635.3, -2198250 -862418.3, -1742016 -1679382, -1159302 -2177397, -641624.2 -2064408, -557927.7 -819279.7, -436133.7 -95659.28, -347627.5 527423.1, -611715.9 1062838, -1155296 1144978, -1603201 1837008, -1921257 2146497, -2295531 2107703, -2266561 2100253))"
 ```
 This can be copy/pasted in your R script for future use and to ensure reproducibility:
@@ -151,12 +151,6 @@ addLegend(tamiasEPM4, location = 'bottom', ramp = sf::sf.colors(100), cex.axis =
 ```
 <img src="https://raw.githubusercontent.com/wiki/ptitle/epm/images/tamiasInteractivePoly.png" width="400">
 
-Additionally, if you are using the interactive feature for a dataset that is much broader in extent then the extent that you would like, then it might be hard to accurately draw your extent. 
-In this case, you can further specify some x and y limits on the interactive map by specifying
-```
-extent = list('interactive', c(xmin, xmax, ymin, ymax))
-```
-...where you would provide min and max coordinates for the interactive map. 
 ***
 
 ## `percentWithin`: Provide a filter for species inclusion.
