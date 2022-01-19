@@ -103,7 +103,7 @@ When plotting an epmGrid object, if you rely on plotting with tmap (the default)
 
 You can choose exactly where the legend should go, how many tick marks it should have, its size, etc. 
 
-The easiest way to do have control over the legend is to plot the epmGrid object with `use_tmap = FALSE` and `legend = FALSE`, and to assign the plot to a variable. The map will still plot as usual, but a few details will be saved to the variable to make it more convenient for the legend, which comes next. Next, with the function `addLegend()`, you will supply the epmGrid object **and** the variable that contains key details, namely whether or not the epmGrid object was log-transformed, the color palette used, min and max values for the color scheme, what was specified for `minTaxCount`.
+The easiest way to have control over the legend is to plot the epmGrid object with `use_tmap = FALSE` and `legend = FALSE`, and to assign the plot to a variable. The map will still plot as usual, but a few details will be saved to the variable to make it more convenient for the legend, which comes next. Next, with the function `addLegend()`, you will supply the epmGrid object **and** the variable that contains key details, namely whether or not the epmGrid object was log-transformed, the color palette used, min and max values for the color scheme, what was specified for `minTaxCount`.
 
 ```
 xx <- plot(squirrelEPM, use_tmap = FALSE, legend = FALSE)
