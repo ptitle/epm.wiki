@@ -18,11 +18,11 @@ By default, plotting is done with the [tmap package](https://r-tmap.github.io/tm
 
 The main disadvantage with using tmap is that the plot cannot be added to or easily modified (as implemented -- the tmap package in of itself provides lots of customization). Disabling use of tmap opens up some more flexibility.  
 
-### Handling of single-species cells
+### Handling of grid cells with 1 or 2 species
 
-For some diversity metrics, the metric doesn't make sense for cells with single species. For instance, morphological disparity or pylogenetic mean nearest neighbor can only be calculated for grid cells with 2 or more taxa. Of the metrics implemented in the `gridMetrics()` function, the `plot.epmGrid` function already knows which of those does and does not make sense for single-taxon grid cells. Therefore, if the argument `ignoreSingleSpCells = 'auto'` (the default), it will gray out those single-taxon cells (or color them with whatever color is specified for the argument `singleSpCol`). 
+For some diversity metrics, the metric doesn't make sense for cells with certain numbers of taxa, such as a single species. For instance, morphological disparity or pylogenetic mean nearest neighbor can only be calculated for grid cells with 2 or more taxa. Of the metrics implemented in the `gridMetrics()` function, the `plot.epmGrid` function already knows which of those does and does not make sense for single-taxon grid cells. Therefore, if the argument `minTaxCount = 'auto'` (the default), it will gray out those single-taxon cells (or color them with whatever color is specified for the argument `ignoredColor`). 
 
-But if a diversity metric is calculated with the `customGridMetric()` function, then the plot function will not recognize it. Therefore, you should make your own determination and specify `ignoreSingleSpCells = TRUE/FALSE`. 
+But if a diversity metric is calculated with the `customGridMetric()` function, then the plot function will not recognize it. Therefore, you should make your own determination and specify `minTaxCount` to be whatever value makes sense. 
 
 ### Color palettes
 
