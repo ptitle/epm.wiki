@@ -231,7 +231,7 @@ tmap::tmap_arrange(map1, map2)
 
 Now that we've created our epmGrid object, we can add additional data, such as trait data and/or a phylogeny.
 
-The `epm` package allows us to add a phylogeny to the epmGrid object, in the form of a tree of class `phylo`. 
+The `epm` package allows us to add a phylogeny (or multiple phylogenies) to the epmGrid object, in the form of a tree of class `phylo`. 
 In terms of trait data, 3 options are possible:
 - a single named vector (univariate data)
 - a table with traits as columns (species names as rownames)
